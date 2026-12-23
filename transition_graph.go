@@ -34,7 +34,10 @@ type Node struct {
 
 // TransitionGraph builds a transition graph out of a grammar
 // and the given rulename.
-// TODO it is possible to build transition graph out of cylic rules iff	it is not concatenated to another repetition (can't pipe O->I as there is no O). For instance, `a = "a" a` can exist.
+// The graph is a finite automaton, hence a rule involving a cycle returns an
+// [*ErrCyclicRule]. Tail recursion can be written as a repetition, e.g.
+// a = "a" a / "b" as a = *"a" "b". To generate from recursive rules, use
+// [NewASTGenerator].
 func (g *Grammar) TransitionGraph(rulename string, opts ...TGOption) (*TransitionGraph, error) {
 	// Build transition graph machine
 	options := &tgoptions{
